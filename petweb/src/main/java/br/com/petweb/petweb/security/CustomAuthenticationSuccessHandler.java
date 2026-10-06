@@ -25,7 +25,7 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
         if (isAdmin) {
             response.sendRedirect("/home");
         } else {
-            response.sendRedirect("/catalogos/listar");
+            response.sendRedirect("/area-usuarios/area");
         }
     }
 }

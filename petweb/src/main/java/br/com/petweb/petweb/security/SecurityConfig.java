@@ -21,41 +21,39 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                .csrf(csrf -> csrf.disable( ))
+                .csrf(csrf -> csrf.disable())
 
-            /* Configura as permissões das páginas.*/
-            .authorizeHttpRequests(auth -> auth
+                /* Configura as permissões das páginas. */
+                .authorizeHttpRequests(auth -> auth
 
-                    // Páginas públicas.
-                    .requestMatchers(
-                        "/login",
-                        "/petweb",
-                        "/css/**",
-                        "/js/**",
-                        "/images/**",
-                        "/usuarios/criar",
-                        "/usuarios/salvar"
-                    )
-                    .permitAll()
+                        // Páginas públicas.
+                        .requestMatchers(
+                                "/login",
+                                "/petweb",
+                                "/css/**",
+                                "/js/**",
+                                "/images/**",
+                                "/usuarios/criar",
+                                "/usuarios/salvar")
+                        .permitAll()
 
-                    // Área permitida para USER e ADMIN.
-                    .requestMatchers("/usuario/**")
-                    .hasAnyRole("ROLE_USER", "ROLE_ADMIN")
+                        // Área permitida para USER e ADMIN.
+                        .requestMatchers(
+                                "/area-usuarios/**",
+                                "/catalogos/**")
+                        .hasAnyRole("USER", "ADMIN")
 
-                    // Todas as outras páginas ficam exclusivas do ADMIN.
-                    .anyRequest()
-                    .hasRole("ROLE_ADMIN")
-                )
-            .formLogin(form -> form
-                .loginPage("/login")
-                .successHandler(customAuthenticationSuccessHandler)
-                .permitAll()
-            )
-            .logout(logout -> logout
-                .logoutSuccessUrl("/login?logout")
-                .permitAll()
-            );
-        return http.build( );
+                        // Todas as outras páginas ficam exclusivas do ADMIN.
+                        .anyRequest()
+                        .hasRole("ADMIN"))
+                .formLogin(form -> form
+                        .loginPage("/login")
+                        .successHandler(customAuthenticationSuccessHandler)
+                        .permitAll())
+                .logout(logout -> logout
+                        .logoutSuccessUrl("/login?logout")
+                        .permitAll());
+        return http.build();
     }
 
     @Bean
@@ -70,4 +68,3 @@ public class SecurityConfig {
     }
 
 }
-
