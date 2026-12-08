@@ -1,0 +1,132 @@
+/* PetWeb — tema interno. A index não importa este arquivo. */
+.pw-page, .pw-dashboard {
+  --pw-ink: #16324a;
+  --pw-muted: #496779;
+  --pw-blue: #3b7ea8;
+  --pw-deep: #2b5f80;
+  --pw-line: #d3e4ed;
+  --pw-surface: #fff;
+  --pw-shadow: 0 14px 36px rgba(22,50,74,.10);
+  color: var(--pw-ink);
+  background: #f0f8fc;
+  font-family: Inter, system-ui, sans-serif;
+  line-height: 1.55;
+  min-height: 100vh;
+}
+.pw-page { display: flex; flex-direction: column; }
+.pw-photo-zoom { --pw-photo: url('../images/cachorroZoom-bg.jpeg'); --pw-position: center 45%; }
+.pw-photo-flowers { --pw-photo: url('../images/cachorrinhoFlor-bg.jpg'); --pw-position: center 51%; }
+.pw-photo-cat { --pw-photo: url('../images/gato.jpg'); --pw-position: center 42%; }
+.pw-photo-color { --pw-photo: url('../images/colorido-bg.jpg'); --pw-position: center; }
+.pw-header { color: #fff; background: #16324a; }
+.pw-header-inner { max-width: 1280px; margin: auto; padding: 17px 32px; display: flex; align-items: center; gap: 20px; }
+.pw-brand { color: #fff; font: 800 1.55rem/1.2 'Baloo 2', Inter, sans-serif; display: inline-flex; align-items: center; gap: 9px; text-decoration: none; }
+.pw-brand:hover { color: #bfe3f2; }
+.pw-header-label { color: #bfe3f2; font-size: .76rem; border-left: 1px solid rgba(191,227,242,.4); padding-left: 20px; }
+.pw-nav-back { margin-left: auto; color: #fff; text-decoration: none; font-weight: 700; font-size: .85rem; border: 1px solid rgba(191,227,242,.5); border-radius: 50px; padding: 8px 19px; white-space: nowrap; }
+.pw-nav-back:hover { background: #3b7ea8; color: #fff; }
+.pw-banner { position: relative; color: #fff; background: linear-gradient(100deg,rgba(14,33,53,.95) 0%,rgba(22,50,74,.84) 42%,rgba(59,126,168,.33) 100%), var(--pw-photo) var(--pw-position)/cover no-repeat; }
+.pw-banner-inner { max-width: 1280px; margin: auto; padding: 42px 32px 72px; }
+.pw-kicker { display: inline-block; padding: 5px 14px; margin-bottom: 10px; border: 1px solid rgba(191,227,242,.5); border-radius: 50px; background: rgba(191,227,242,.13); color: #d9f2fc; font-size: .72rem; font-weight: 700; letter-spacing: .10em; text-transform: uppercase; }
+.pw-banner h1, .pw-auth-intro h1 { font: 800 clamp(2rem,4vw,3.15rem)/1.12 'Baloo 2',Inter,sans-serif; letter-spacing: -.02em; margin: 4px 0 10px; }
+.pw-banner p, .pw-auth-intro p { color: #e5f3fa; font-size: .98rem; max-width: 570px; margin: 0; }
+.pw-main { width: 100%; max-width: 1280px; margin: -30px auto 0; position: relative; flex: 1; padding: 0 32px 38px; }
+.pw-footer { margin-top: auto; padding: 20px 16px; text-align: center; color: #496779; font-size: .78rem; }
+.pw-section-title { margin-bottom: 18px; }
+.pw-section-title h2, .pw-order-card h2, .pw-auth-card h2 { font: 800 1.55rem/1.25 'Baloo 2',Inter,sans-serif; margin: 0 0 4px; }
+.pw-section-title p { font-size: .87rem; color: var(--pw-muted); margin: 0; }
+/* Menu administrativo e área do cliente */
+.pw-home-page .pw-main { margin-top: -28px; }
+.pw-home-page .pw-main > section { background: rgba(255,255,255,.97); border: 1px solid var(--pw-line); padding: 25px; border-radius: 22px; box-shadow: var(--pw-shadow); }
+.pw-module-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
+.pw-module { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; padding: 20px; min-width: 0; background: #f8fcff; border: 1px solid var(--pw-line); border-radius: 18px; color: var(--pw-ink); text-decoration: none; transition: border-color .18s, box-shadow .18s, transform .18s; }
+.pw-module:hover { color: var(--pw-ink); border-color: #7ec4e0; box-shadow: 0 10px 24px rgba(22,50,74,.10); transform: translateY(-3px); }
+.pw-module-icon { display: grid; place-items: center; width: 45px; height: 45px; border-radius: 14px; background: #e0f1f9; color: #2b5f80; margin-bottom: 5px; }
+.pw-module-icon svg { width: 25px; height: 25px; }
+.pw-module h3 { font: 800 1.25rem/1.2 'Baloo 2',Inter,sans-serif; margin: 0; }
+.pw-module p { color: var(--pw-muted); font-size: .85rem; margin: 0 0 6px; }
+.pw-module-more { color: var(--pw-deep); font-size: .79rem; font-weight: 800; margin-top: auto; }
+.pw-module-more span { margin-left: 5px; }
+.pw-area-grid { display: grid; gap: 16px; max-width: 570px; }
+.pw-area-grid .pw-module { background: #fff; box-shadow: var(--pw-shadow); padding: 28px; }
+.pw-catalog-link { background: linear-gradient(90deg,#fff 38%,rgba(255,255,255,.85) 60%,rgba(255,255,255,.35)),url('../images/gato.jpg') right center/auto 100% no-repeat !important; }
+/* Formulários: rótulos sempre visíveis e campos agrupados */
+.pw-page .formCad, .pw-order-card { width: 100%; max-width: 920px; margin: 0 auto; padding: 30px; background: rgba(255,255,255,.98); border: 1px solid var(--pw-line); border-radius: 22px; box-shadow: var(--pw-shadow); }
+.pw-form-page .pw-main { max-width: 984px; }
+.pw-form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px 24px; align-items: start; }
+.pw-form-grid > h2, .pw-form-grid > input[type='hidden'], .pw-form-grid > .btnSalvar, .pw-form-grid > input[type='submit'], .pw-form-grid > .pw-back-link { grid-column: 1/-1; }
+.pw-page .tituloForm { font: 800 1.5rem/1.25 'Baloo 2',Inter,sans-serif; margin: 0 0 3px; padding-bottom: 15px; border-bottom: 1px solid var(--pw-line); color: var(--pw-ink); }
+.pw-field { min-width: 0; }
+.pw-page .pw-field label { display: block; color: var(--pw-ink); font-size: .83rem; font-weight: 700; margin: 0 0 7px; text-transform: none; letter-spacing: 0; }
+.pw-page .pw-field input:not([type='hidden']), .pw-page .pw-field select { display: block; width: 100%; min-width: 0; min-height: 46px; padding: 10px 13px; border: 1px solid #bfd6e3; border-radius: 10px; font: inherit; font-size: .93rem; color: var(--pw-ink); background-color: #f8fcff; outline: none; margin: 0; transition: border-color .15s,box-shadow .15s; }
+.pw-page .pw-field input:focus, .pw-page .pw-field select:focus { border-color: #3b7ea8; box-shadow: 0 0 0 3px rgba(59,126,168,.15); }
+.pw-page .pw-field input::placeholder { color: #607c8d; }
+.pw-page .pw-field input[type='file'] { padding: 6px; font-size: .82rem; }
+.pw-page .pw-field input::file-selector-button { background: #e0f1f9; color: #16324a; border: 0; border-radius: 7px; padding: 7px 10px; margin-right: 8px; font: inherit; cursor: pointer; }
+.pw-field-help { display: block; color: var(--pw-muted); margin-top: 6px; font-size: .76rem; }
+.pw-page button:not(.pw-nav-back), .pw-page input[type='submit'], .pw-list-toolbar a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--pw-blue); color: #fff; border: 1px solid transparent; border-radius: 50px; font: 700 .88rem/1.35 Inter,system-ui,sans-serif; letter-spacing: .035em; text-decoration: none; padding: 12px 23px; cursor: pointer; box-shadow: 0 5px 15px rgba(59,126,168,.23); transition: background .15s, transform .15s; text-transform: none; }
+.pw-page button:hover, .pw-page input[type='submit']:hover, .pw-list-toolbar a:hover { background: var(--pw-deep); color: #fff; transform: translateY(-1px); }
+.pw-page .formCad .btnSalvar, .pw-page .formCad input[type='submit'] { width: 100%; margin-top: 6px; }
+.pw-back-link { display: inline-flex; align-items: center; gap: 8px; color: var(--pw-deep); font-size: .84rem; font-weight: 700; text-decoration: none; border: 1px solid #bfd6e3; border-radius: 50px; background: #fff; padding: 9px 20px; margin-top: 18px; }
+.pw-back-link::before { content: '←'; }
+.pw-back-link:hover { background: #e0f1f9; color: var(--pw-ink); }
+/* Login e cadastro de usuário: composição hero como a index */
+.pw-auth { background: linear-gradient(110deg,rgba(14,33,53,.88),rgba(59,126,168,.53)), var(--pw-photo) var(--pw-position)/cover no-repeat fixed; color: #fff; }
+.pw-auth .pw-header { background: transparent; }
+.pw-auth-layout { flex: 1; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,410px); gap: 55px; align-items: center; width: 100%; max-width: 1050px; padding: 32px; margin: auto; }
+.pw-register .pw-auth-layout { grid-template-columns: minmax(0,1fr) minmax(0,580px); max-width: 1220px; }
+.pw-auth-intro h1 { font-size: clamp(2.4rem,5vw,3.8rem); }
+.pw-auth-card { color: var(--pw-ink); background: rgba(255,255,255,.96); border: 1px solid rgba(191,227,242,.7); border-radius: 24px; padding: 32px; box-shadow: 0 22px 60px rgba(14,33,53,.34); }
+.pw-auth-card h2 { font-size: 1.8rem; margin-bottom: 22px; }
+.pw-page .pw-auth-form { display: grid; grid-template-columns: 1fr; gap: 17px; border: 0; border-radius: 0; padding: 0; box-shadow: none; background: transparent; max-width: none; animation: none; backdrop-filter: none; }
+.pw-register .pw-auth-form { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.pw-auth-form > button, .pw-auth-form > input[type='submit'], .pw-auth-form > input[type='hidden'] { grid-column: 1/-1; }
+.pw-auth-form #username, .pw-auth-form #password { padding-left: 37px; background-position: 13px center; }
+.pw-auth-switch { font-size: .85rem; color: var(--pw-muted); margin: 20px 0 0; }
+.pw-auth-switch a { color: var(--pw-deep); font-weight: 700; }
+.pw-auth .pw-footer { color: #e5f3fa; }
+.pw-auth .msgLogin { color: #234f6b; margin: 14px 0 0; background: #e8f4fa; border: 1px solid #b6d7e8; border-radius: 10px; }
+/* Listagens: tabela rolável, sem cortar registros em telas pequenas */
+.pw-list-toolbar { display: flex; justify-content: flex-end; align-items: center; margin-bottom: 14px; }
+.pw-table-scroll { background: #fff; border: 1px solid var(--pw-line); border-radius: 18px; box-shadow: var(--pw-shadow); overflow-x: auto; max-width: 100%; }
+.pw-page .pw-table-scroll table { width: 100%; min-width: 580px; border-collapse: separate; border-spacing: 0; font-size: .88rem; color: var(--pw-ink); margin: 0; }
+.pw-page .pw-table-scroll th, .pw-page .pw-table-scroll td { padding: 15px 17px; text-align: left; vertical-align: middle; border-bottom: 1px solid #e0ecf2; overflow-wrap: anywhere; }
+.pw-page .pw-table-scroll th { color: #fff; background: #274864; font-size: .76rem; letter-spacing: .025em; font-weight: 700; }
+.pw-page .pw-table-scroll tr:last-child td { border-bottom: none; }
+.pw-page .pw-table-scroll tr:nth-child(even) td { background: #f6fbfe; }
+.pw-page .pw-table-scroll tr:hover td { background: #edf7fc; }
+.pw-page .pw-table-scroll td img { border-radius: 9px; object-fit: cover; width: 58px; height: 58px; }
+.pw-page .linkTabelaListar { display: inline-block; text-decoration: none; padding: 6px 12px; margin: 3px 4px 3px 0; border-radius: 50px; font-size: .76rem; font-weight: 700; color: #245878; background: #e0f1f9; white-space: nowrap; }
+.pw-page .linkTabelaListar:hover { background: #3b7ea8; color: #fff; }
+.pw-page .linkTabelaListar[href*='/excluir/'], .pw-page .linkTabelaListar[th\:href*='/excluir/'] { background: #fff0ef; color: #9b3636; }
+.pw-page .linkTabelaListar[href*='/excluir/']:hover { background: #9b3636; color: #fff; }
+/* Pedidos */
+.pw-order-page .pw-main { max-width: 984px; }
+.pw-order-card { margin-bottom: 18px; }
+.pw-order-card h2 { margin-bottom: 18px; }
+.pw-order-fields { display: grid; grid-template-columns: minmax(0,2fr) minmax(90px,.65fr) auto; gap: 14px; align-items: end; }
+.pw-order-card .pw-table-scroll { box-shadow: none; border-radius: 12px; }
+.pw-order-card .pw-table-scroll button { font-size: .76rem; padding: 7px 11px; background: #9b3636; }
+.pw-order-total { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: #e8f4fa; border-radius: 13px; padding: 17px; margin: 18px 0; font-weight: 700; }
+.pw-order-total > span:last-child { color: #2b5f80; font-size: 1.4rem; font-weight: 800; }
+/* Dashboard: mantém todos os gráficos e filtros, com a mesma linguagem visual */
+.pw-dashboard .dashboard-header { background: #16324a; }
+.pw-dashboard .dashboard-brand::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg,#bfe3f2,#3b7ea8); box-shadow: 0 0 12px #7ec4e0; }
+.pw-dashboard .dashboard-main { padding-top: 24px; }
+.pw-dashboard .dashboard-intro { color: #fff; padding: 30px; border-radius: 22px; background: linear-gradient(100deg,rgba(14,33,53,.96),rgba(22,50,74,.86) 50%,rgba(59,126,168,.6)),var(--pw-photo) var(--pw-position)/cover no-repeat; box-shadow: var(--pw-shadow); }
+.pw-dashboard .dashboard-intro .dashboard-eyebrow { color: #bfe3f2; }
+.pw-dashboard .dashboard-intro p:not(.dashboard-eyebrow) { color: #e5f3fa; }
+.pw-dashboard .dashboard-filter { background: rgba(255,255,255,.96); padding: 14px; border-radius: 14px; color: #16324a; }
+.pw-dashboard .dashboard-back, .pw-dashboard .dashboard-refresh { border-radius: 50px; }
+.pw-dashboard .dashboard-stat, .pw-dashboard .dashboard-panel { border-radius: 18px; box-shadow: 0 8px 24px rgba(22,50,74,.07); }
+.pw-dashboard .dashboard-main h2 { font-family: 'Baloo 2',Inter,sans-serif; font-size: 1.35rem; }
+.pw-dashboard .dashboard-panel h3 { color: #16324a; }
+.pw-page :is(a,button,input,select,[tabindex]):focus-visible, .pw-dashboard :is(a,button,input,select,summary):focus-visible { outline: 3px solid #4a9ac2; outline-offset: 3px; }
+@media(max-width: 1000px) { .pw-module-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .pw-auth-layout { gap: 30px; } }
+@media(max-width: 720px) { .pw-header-inner { padding: 15px 18px; gap: 12px; } .pw-header-label { display: none; } .pw-banner-inner { padding: 34px 18px 62px; } .pw-main { padding: 0 16px 24px; } .pw-auth-layout,.pw-register .pw-auth-layout { grid-template-columns: 1fr; padding: 24px 18px; gap: 22px; max-width: 560px; } .pw-auth-intro h1 { font-size: 2.5rem; } .pw-auth-card { padding: 25px; } .pw-page .formCad,.pw-order-card { padding: 20px; } .pw-form-grid { grid-template-columns: 1fr; gap: 16px; } .pw-home-page .pw-main > section { padding: 17px; } .pw-order-fields { grid-template-columns: minmax(0,1fr) minmax(85px,.45fr); } .pw-order-fields button { grid-column: 1/-1; } .pw-dashboard .dashboard-intro { padding: 22px; } .pw-dashboard .dashboard-filter { width: 100%; } }
+@media(max-width: 430px) { .pw-module-grid,.pw-register .pw-auth-form { grid-template-columns: 1fr; } .pw-auth-card { padding: 21px; } .pw-banner h1 { font-size: 2rem; } .pw-order-fields { grid-template-columns: 1fr; } .pw-dashboard .dashboard-indicators { grid-template-columns: 1fr; } }
+@media(prefers-reduced-motion: reduce) { .pw-page *, .pw-dashboard * { animation: none !important; transition: none !important; } }
+/* Escopo próprio, inclusive se a folha global não estiver em cache. */
+.pw-page, .pw-dashboard { margin: 0; }
+.pw-page *, .pw-page *::before, .pw-page *::after,
+.pw-dashboard *, .pw-dashboard *::before, .pw-dashboard *::after { box-sizing: border-box; }

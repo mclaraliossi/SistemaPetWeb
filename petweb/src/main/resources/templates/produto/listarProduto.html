@@ -1,21 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Listagem de produtos | PetWeb</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/petweb-pages.css">
 </head>
-<body>
-    <h1 class="textPrincipal">Listagem de Produtos</h1>
+<body class="pw-page pw-list-page">
+<header class="pw-header"><div class="pw-header-inner">
+        <a class="pw-brand" href="/home"><span class="brand-dot" aria-hidden="true"></span>PetWeb</a>
+        <span class="pw-header-label">Clínica veterinária</span>
+        <a class="pw-nav-back" href="/home">← Voltar</a>
+    </div></header>
+<section class="pw-banner pw-photo-cat">
+      <div class="pw-banner-inner"><span class="pw-kicker">Produtos</span><h1>Listagem de produtos</h1><p>Gerencie os produtos disponíveis no catálogo do PetWeb.</p></div>
+    </section><main class="pw-main">
+    
 
-    <a th:href="@{/produtos/criar}">Novo Produto</a>
-    <table class="tabelaListar">
+    <div class="pw-list-toolbar"><a th:href="@{/produtos/criar}">Novo produto</a></div>
+    <div class="pw-table-scroll" tabindex="0" role="region" aria-label="Tabela de registros"><table class="tabelaListar">
         <tr>
             <th>Descrição</th>
             <th>Marca</th>
             <th>Unidade</th>
             <th>Valor</th>
-            <th colspan="2">Ações</th>
+            <th>Ações</th>
         </tr>
         <tr th:each="produto : ${produtos}">
             <td th:text="${produto.descricaoProduto}"></td>
@@ -34,7 +44,9 @@
                 </a>
             </td>
         </tr>
-    </table>
-    <button class="btnVoltar" ><a class="linkVoltar" href="/home">Voltar</a></button>
+    </table></div>
+    <a href="/home" class="pw-back-link">Voltar</a>
+</main>
+<footer class="pw-footer">PetWeb · Cuidado e carinho para o seu pet</footer>
 </body>
 </html>

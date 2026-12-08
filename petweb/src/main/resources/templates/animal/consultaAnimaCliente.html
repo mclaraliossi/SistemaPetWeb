@@ -1,15 +1,25 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Consulta de Cliente e Animal</title>
+    <title>Tutores e animais | PetWeb</title>
     
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/petweb-pages.css">
 </head>
-<body>
+<body class="pw-page pw-list-page">
+<header class="pw-header"><div class="pw-header-inner">
+        <a class="pw-brand" href="/home"><span class="brand-dot" aria-hidden="true"></span>PetWeb</a>
+        <span class="pw-header-label">Clínica veterinária</span>
+        <a class="pw-nav-back" href="/home">← Voltar</a>
+    </div></header>
+<section class="pw-banner pw-photo-flowers">
+      <div class="pw-banner-inner"><span class="pw-kicker">Animais</span><h1>Tutores e animais</h1><p>Consulte os tutores e os animais vinculados a cada cadastro.</p></div>
+    </section><main class="pw-main">
     
-    <h1 style="text-align: center;"> Lista de Tutores e Animais </h1>
-    <table style="border-collapse: collapse">
+    
+    <div class="pw-table-scroll" tabindex="0" role="region" aria-label="Tabela de registros"><table style="border-collapse: collapse">
         <thead>
             <tr>
                 <th>Tutor</th>
@@ -24,7 +34,9 @@
                 <td th:text="${resultado.nomeAnimal}"></td>
             </tr>
         </tbody>
-    </table>
+    </table></div>
 
+<a class="pw-back-link" href="/home">Voltar</a></main>
+<footer class="pw-footer">PetWeb · Cuidado e carinho para o seu pet</footer>
 </body>
 </html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | PetWeb</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/petweb-pages.css}" href="/css/petweb-pages.css">
+</head>
+<body class="dashboard-body pw-dashboard" th:object="${dashboard}">
+    <header class="dashboard-header">
+        <div class="dashboard-header-inner">
+            <a class="dashboard-brand" th:href="@{/home}">PetWeb <span>Administração</span></a>
+            <a class="dashboard-back" th:href="@{/home}">Voltar ao menu</a>
+        </div>
+    </header>
+    <main class="dashboard-main">
+        <div class="dashboard-intro pw-photo-zoom">
+            <div>
+                <p class="dashboard-eyebrow">PAINEL ADMINISTRATIVO</p>
+                <h1>Visão geral</h1>
+                <p>Acompanhe os cadastros e a movimentação do PetWeb.</p>
+            </div>
+            <form class="dashboard-filter" th:action="@{/dashboard}" method="get">
+                <label for="meses">Período de análise</label>
+                <select id="meses" name="meses">
+                    <option value="3" th:selected="*{periodoMeses == 3}">3 meses</option>
+                    <option value="6" th:selected="*{periodoMeses == 6}">6 meses</option>
+                    <option value="12" th:selected="*{periodoMeses == 12}">12 meses</option>
+                </select>
+                <button type="submit" class="dashboard-refresh">Atualizar dados</button>
+            </form>
+        </div>
+
+        <section aria-labelledby="indicadores-titulo">
+            <h2 id="indicadores-titulo">Indicadores gerais <span>Todos os registros</span></h2>
+            <div class="dashboard-indicators">
+                <a class="dashboard-stat" th:href="@{/clientes/listar}">
+                    <span>Clientes</span><strong th:text="*{totalClientes}">0</strong><small>Ver clientes</small>
+                </a>
+                <a class="dashboard-stat" th:href="@{/animais/listar}">
+                    <span>Animais</span><strong th:text="*{totalAnimais}">0</strong><small>Ver animais</small>
+                </a>
+                <a class="dashboard-stat" th:href="@{/veterinarios/listar}">
+                    <span>Veterinários</span><strong th:text="*{totalVeterinarios}">0</strong><small>Ver veterinários</small>
+                </a>
+                <a class="dashboard-stat" th:href="@{/consultas/listar}">
+                    <span>Consultas</span><strong th:text="*{totalConsultas}">0</strong><small>Ver consultas</small>
+                </a>
+                <a class="dashboard-stat" th:href="@{/produtos/listar}">
+                    <span>Produtos</span><strong th:text="*{totalProdutos}">0</strong><small>Ver produtos</small>
+                </a>
+                <a class="dashboard-stat" th:href="@{/pedidos/criar}">
+                    <span>Pedidos</span><strong th:text="*{totalPedidos}">0</strong><small>Novo pedido</small>
+                </a>
+            </div>
+        </section>
+
+        <section class="dashboard-section" aria-labelledby="analise-titulo">
+            <h2 id="analise-titulo">Indicadores de desempenho <span>Valores registrados, não necessariamente recebidos</span></h2>
+            <div class="dashboard-indicators dashboard-indicators-extra">
+                <div class="dashboard-stat dashboard-stat-info">
+                    <span>Clientes com animais</span><strong th:text="${dashboard.clientesComAnimais}">0</strong><small>Todos os registros</small>
+                </div>
+                <div class="dashboard-stat dashboard-stat-info">
+                    <span>Pedidos no período</span><strong th:text="${dashboard.pedidosPeriodo}">0</strong><small>Pedidos cadastrados</small>
+                </div>
+                <div class="dashboard-stat dashboard-stat-info">
+                    <span>Consultas no período</span><strong th:text="${dashboard.consultasPeriodo}">0</strong><small>Inclui agendadas</small>
+                </div>
+                <div class="dashboard-stat dashboard-stat-info">
+                    <span>Unidades vendidas</span><strong th:text="${dashboard.itensPeriodo}">0</strong><small>Quantidade dos itens de pedidos</small>
+                </div>
+                <div class="dashboard-stat dashboard-stat-info dashboard-stat-finance">
+                    <span>Valor dos pedidos</span><strong th:text="|R$ ${#numbers.formatDecimal(dashboard.valorPedidosPeriodo, 1, 'POINT', 2, 'COMMA')}|">0</strong><small>Soma dos valores registrados</small>
+                </div>
+                <div class="dashboard-stat dashboard-stat-info dashboard-stat-finance">
+                    <span>Valor das consultas</span><strong th:text="|R$ ${#numbers.formatDecimal(dashboard.valorConsultasPeriodo, 1, 'POINT', 2, 'COMMA')}|">0</strong><small>Inclui consultas agendadas</small>
+                </div>
+                <div class="dashboard-stat dashboard-stat-info dashboard-stat-finance">
+                    <span>Ticket médio por pedido</span><strong th:text="|R$ ${#numbers.formatDecimal(dashboard.ticketMedioPedido, 1, 'POINT', 2, 'COMMA')}|">0</strong><small>Valor dos pedidos / quantidade</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard-section" aria-labelledby="movimento-titulo">
+            <h2 id="movimento-titulo">Movimentação <span th:text="|${dashboard.periodoMeses} meses, incluindo o atual|">6 meses, incluindo o atual</span></h2>
+            <div class="dashboard-charts">
+                <article class="dashboard-panel">
+                    <h3>Pedidos e consultas por mês</h3>
+                    <p>Quantidade de registros no período, incluindo consultas agendadas.</p>
+                    <div class="dashboard-chart" id="areaMovimento">
+                        <canvas id="graficoMovimento" role="img" aria-label="Gráfico mensal de pedidos e consultas. Os valores estão na tabela abaixo."></canvas>
+                    </div>
+                    <p class="dashboard-empty" th:if="${#aggregates.sum(dashboard.pedidosPorMes) == 0 and #aggregates.sum(dashboard.consultasPorMes) == 0}">Nenhum pedido ou consulta no período.</p>
+                </article>
+                <article class="dashboard-panel">
+                    <h3>Valores de pedidos e consultas por mês</h3>
+                    <p>Comparação dos valores registrados em pedidos e consultas, inclusive agendadas. Não representa recebimentos confirmados.</p>
+                    <strong class="dashboard-money" th:text="|R$ ${#numbers.formatDecimal(dashboard.valorPedidosPeriodo, 1, 'POINT', 2, 'COMMA')}|">R$ 0,00</strong>
+                    <div class="dashboard-chart dashboard-chart-money">
+                        <canvas id="graficoValores" role="img" aria-label="Gráfico mensal de valores dos pedidos e consultas. Os valores estão na tabela abaixo."></canvas>
+                    </div>
+                </article>
+                <article class="dashboard-panel">
+                    <h3>Animais por porte</h3>
+                    <p>Distribuição dos animais cadastrados, considerando todos os registros.</p>
+                    <div class="dashboard-chart" th:unless="${#lists.isEmpty(dashboard.animaisPorPorte)}">
+                        <canvas id="graficoPortes" role="img" aria-label="Distribuição de animais por porte. Os valores estão na tabela abaixo."></canvas>
+                    </div>
+                    <p class="dashboard-empty" th:if="${#lists.isEmpty(dashboard.animaisPorPorte)}">Nenhum animal cadastrado.</p>
+                    <details class="dashboard-details" th:unless="${#lists.isEmpty(dashboard.animaisPorPorte)}">
+                        <summary>Ver dados por porte</summary>
+                        <div class="dashboard-table-wrap">
+                            <table>
+                                <thead><tr><th scope="col">Porte</th><th scope="col">Quantidade</th></tr></thead>
+                                <tbody><tr th:each="registro : *{animaisPorPorte}">
+                                    <td th:text="${registro.porte}"></td><td th:text="${registro.quantidade}"></td>
+                                </tr></tbody>
+                            </table>
+                        </div>
+                    </details>
+                </article>
+                <article class="dashboard-panel">
+                    <h3>Animais por raça</h3>
+                    <p>Todos os animais cadastrados. Gráfico das 8 raças mais frequentes; tabela completa.</p>
+                    <div class="dashboard-chart" th:unless="${#lists.isEmpty(dashboard.animaisPorRaca)}">
+                        <canvas id="graficoRacas" role="img" aria-label="Animais por raça. Consulte os dados na tabela."></canvas>
+                    </div>
+                    <p class="dashboard-empty" th:if="${#lists.isEmpty(dashboard.animaisPorRaca)}">Nenhum registro disponível.</p>
+                    <details class="dashboard-details" th:unless="${#lists.isEmpty(dashboard.animaisPorRaca)}">
+                        <summary>Ver dados em tabela</summary>
+                        <div class="dashboard-table-wrap"><table>
+                            <thead><tr><th scope="col">Raça</th><th scope="col">Quantidade</th></tr></thead>
+                            <tbody><tr th:each="registro : ${dashboard.animaisPorRaca}"><td th:text="${registro.categoria}"></td><td th:text="${registro.quantidade}"></td></tr></tbody>
+                        </table></div>
+                    </details>
+                </article>
+            </div>
+            <details class="dashboard-panel dashboard-details dashboard-monthly">
+                <summary>Ver dados mensais em tabela</summary>
+                <div class="dashboard-table-wrap">
+                    <table>
+                        <thead><tr><th scope="col">Mês</th><th scope="col">Pedidos</th><th scope="col">Consultas</th><th scope="col">Valor dos pedidos</th><th scope="col">Valor das consultas</th></tr></thead>
+                        <tbody>
+                            <tr th:each="mes, status : *{meses}">
+                                <th scope="row" th:text="${mes}"></th>
+                                <td th:text="${dashboard.pedidosPorMes[status.index]}"></td>
+                                <td th:text="${dashboard.consultasPorMes[status.index]}"></td>
+                                <td th:text="|R$ ${#numbers.formatDecimal(dashboard.valoresPorMes[status.index], 1, 'POINT', 2, 'COMMA')}|"></td>
+                                <td th:text="|R$ ${#numbers.formatDecimal(dashboard.valoresConsultasPorMes[status.index], 1, 'POINT', 2, 'COMMA')}|"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+            <p id="avisoGraficos" class="dashboard-empty" role="status" hidden>Não foi possível carregar os gráficos. Os dados continuam disponíveis nas tabelas.</p>
+            <noscript><p>Ative o JavaScript para visualizar os gráficos ou consulte os dados nas tabelas.</p></noscript>
+        </section>
+        <section class="dashboard-section" aria-labelledby="rankings-titulo">
+            <h2 id="rankings-titulo">Produtos, clientes e equipe</h2>
+            <div class="dashboard-charts">
+                <article class="dashboard-panel">
+                    <h3>Produtos por marca</h3>
+                    <p>Quantidade de produtos cadastrados por marca, não estoque. Gráfico das 8 maiores; tabela completa.</p>
+                    <div class="dashboard-chart" th:unless="${#lists.isEmpty(dashboard.produtosPorMarca)}">
+                        <canvas id="graficoMarcas" role="img" aria-label="Produtos por marca. Consulte os dados na tabela."></canvas>
+                    </div>
+                    <p class="dashboard-empty" th:if="${#lists.isEmpty(dashboard.produtosPorMarca)}">Nenhum registro disponível.</p>
+                    <details class="dashboard-details" th:unless="${#lists.isEmpty(dashboard.produtosPorMarca)}">
+                        <summary>Ver dados em tabela</summary>
+                        <div class="dashboard-table-wrap"><table>
+                            <thead><tr><th scope="col">Marca</th><th scope="col">Produtos</th></tr></thead>
+                            <tbody><tr th:each="registro : ${dashboard.produtosPorMarca}"><td th:text="${registro.categoria}"></td><td th:text="${registro.quantidade}"></td></tr></tbody>
+                        </table></div>
+                    </details>
+                </article>
+                <article class="dashboard-panel">
+                    <h3>Produtos mais vendidos</h3>
+                    <p>Cinco produtos com mais unidades em pedidos no período.</p>
+                    <div class="dashboard-chart" th:unless="${#lists.isEmpty(dashboard.produtosMaisVendidos)}">
+                        <canvas id="graficoProdutos" role="img" aria-label="Produtos mais vendidos. Consulte os dados na tabela."></canvas>
+                    </div>
+                    <p class="dashboard-empty" th:if="${#lists.isEmpty(dashboard.produtosMaisVendidos)}">Nenhum registro disponível.</p>
+                    <details class="dashboard-details" th:unless="${#lists.isEmpty(dashboard.produtosMaisVendidos)}">
+                        <summary>Ver dados em tabela</summary>
+                        <div class="dashboard-table-wrap"><table>
+                            <thead><tr><th scope="col">Código</th><th scope="col">Produto</th><th scope="col">Marca</th><th scope="col">Unidades</th><th scope="col">Valor registrado</th></tr></thead>
+                            <tbody><tr th:each="registro : ${dashboard.produtosMaisVendidos}"><td th:text="${registro.id}"></td><td th:text="${registro.descricao}"></td><td th:text="${registro.marca}"></td><td th:text="${registro.quantidade}"></td><td th:text="|R$ ${#numbers.formatDecimal(registro.valorTotal == null ? 0 : registro.valorTotal, 1, 'POINT', 2, 'COMMA')}|"></td></tr></tbody>
+                        </table></div>
+                    </details>
+                </article>
+                <article class="dashboard-panel">
+                    <h3>Veterinários com mais consultas</h3>
+                    <p>Cinco veterinários com mais consultas cadastradas no período, incluindo agendamentos.</p>
+                    <div class="dashboard-chart" th:unless="${#lists.isEmpty(dashboard.veterinariosComMaisConsultas)}">
+                        <canvas id="graficoVeterinarios" role="img" aria-label="Veterinários com mais consultas. Consulte os dados na tabela."></canvas>
+                    </div>
+                    <p class="dashboard-empty" th:if="${#lists.isEmpty(dashboard.veterinariosComMaisConsultas)}">Nenhum registro disponível.</p>
+                    <details class="dashboard-details" th:unless="${#lists.isEmpty(dashboard.veterinariosComMaisConsultas)}">
+                        <summary>Ver dados em tabela</summary>
+                        <div class="dashboard-table-wrap"><table>
+                            <thead><tr><th scope="col">Código</th><th scope="col">Veterinário</th><th scope="col">Consultas</th></tr></thead>
+                            <tbody><tr th:each="registro : ${dashboard.veterinariosComMaisConsultas}"><td th:text="${registro.id}"></td><td th:text="${registro.nome}"></td><td th:text="${registro.quantidade}"></td></tr></tbody>
+                        </table></div>
+                    </details>
+                </article>
+                <article class="dashboard-panel">
+                    <h3>Clientes com mais pedidos</h3>
+                    <p>Cinco clientes com mais pedidos no período.</p>
+                    <div class="dashboard-chart" th:unless="${#lists.isEmpty(dashboard.clientesComMaisPedidos)}">
+                        <canvas id="graficoClientes" role="img" aria-label="Clientes com mais pedidos. Consulte os dados na tabela."></canvas>
+                    </div>
+                    <p class="dashboard-empty" th:if="${#lists.isEmpty(dashboard.clientesComMaisPedidos)}">Nenhum registro disponível.</p>
+                    <details class="dashboard-details" th:unless="${#lists.isEmpty(dashboard.clientesComMaisPedidos)}">
+                        <summary>Ver dados em tabela</summary>
+                        <div class="dashboard-table-wrap"><table>
+                            <thead><tr><th scope="col">Código</th><th scope="col">Cliente</th><th scope="col">Pedidos</th></tr></thead>
+                            <tbody><tr th:each="registro : ${dashboard.clientesComMaisPedidos}"><td th:text="${registro.id}"></td><td th:text="${registro.nome}"></td><td th:text="${registro.quantidade}"></td></tr></tbody>
+                        </table></div>
+                    </details>
+                </article>
+            </div>
+        </section>
+        <footer class="dashboard-footer">PetWeb · Painel administrativo</footer>
+    </main>
+
+    <!-- Chart.js importado e configurado diretamente no HTML. -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script th:inline="javascript">
+        (() => {
+            'use strict';
+
+            // O Thymeleaf serializa os dados recebidos do DashboardController.
+            const meses = /*[[${dashboard.meses}]]*/ [];
+            const pedidos = /*[[${dashboard.pedidosPorMes}]]*/ [];
+            const consultas = /*[[${dashboard.consultasPorMes}]]*/ [];
+            const valores = /*[[${dashboard.valoresPorMes}]]*/ [];
+            const portes = /*[[${dashboard.animaisPorPorte}]]*/ [];
+            const valoresConsultas = /*[[${dashboard.valoresConsultasPorMes}]]*/ [];
+            const racas = /*[[${dashboard.animaisPorRaca}]]*/ [];
+            const marcas = /*[[${dashboard.produtosPorMarca}]]*/ [];
+            const produtos = /*[[${dashboard.produtosMaisVendidos}]]*/ [];
+            const veterinarios = /*[[${dashboard.veterinariosComMaisConsultas}]]*/ [];
+            const clientes = /*[[${dashboard.clientesComMaisPedidos}]]*/ [];
+
+            if (typeof Chart === 'undefined') {
+                document.getElementById('avisoGraficos').hidden = false;
+                document.querySelectorAll('.dashboard-chart').forEach(area => area.hidden = true);
+                document.querySelectorAll('.dashboard-details').forEach(tabela => tabela.open = true);
+                return;
+            }
+
+            const moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+            Chart.defaults.font.family = 'Inter, sans-serif';
+            Chart.defaults.color = '#39566c';
+
+            // Gráfico de barras: quantidade de pedidos e consultas por mês.
+            new Chart(document.getElementById('graficoMovimento'), {
+                type: 'bar',
+                data: {
+                    labels: meses,
+                    datasets: [
+                        { label: 'Pedidos', data: pedidos, backgroundColor: '#3b7ea8', borderRadius: 5 },
+                        { label: 'Consultas', data: consultas, backgroundColor: '#7ec4e0', borderRadius: 5 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { y: { beginAtZero: true, ticks: { precision: 0 } } },
+                    plugins: { legend: { position: 'bottom' } }
+                }
+            });
+
+            // Gráfico de linha: soma mensal dos valores dos pedidos.
+            new Chart(document.getElementById('graficoValores'), {
+                type: 'line',
+                data: {
+                    labels: meses,
+                    datasets: [{
+                        label: 'Valor dos pedidos', data: valores,
+                        borderColor: '#2b5f80', backgroundColor: 'rgba(126,196,224,0.25)',
+                        pointBackgroundColor: '#2b5f80', pointRadius: 4, fill: true, tension: 0.25
+                    }, {
+                        label: 'Valor das consultas', data: valoresConsultas,
+                        borderColor: '#4b9b93', backgroundColor: '#4b9b93',
+                        pointRadius: 4, tension: 0.25
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { y: { beginAtZero: true, ticks: { callback: valor => moeda.format(valor) } } },
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        tooltip: { callbacks: { label: contexto => `${contexto.dataset.label}: ${moeda.format(contexto.parsed.y)}` } }
+                    }
+                }
+            });
+
+            // Gráfico de rosca: distribuição dos animais por porte.
+            const canvasPortes = document.getElementById('graficoPortes');
+            if (canvasPortes && portes.length > 0) {
+                const cores = ['#16324a', '#3b7ea8', '#7ec4e0', '#4b9b93', '#d9a45a', '#785e9b'];
+                new Chart(canvasPortes, {
+                    type: 'doughnut',
+                    data: {
+                        labels: portes.map(registro => registro.porte),
+                        datasets: [{
+                            data: portes.map(registro => registro.quantidade),
+                            backgroundColor: portes.map((_, indice) => cores[indice % cores.length]),
+                            borderColor: '#fff', borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { position: 'bottom' } }
+                    }
+                });
+            }
+            // Reutiliza a configuração de barras horizontais para os rankings.
+            function criarRanking(id, registros, rotulo, cor, nomeSerie) {
+                const canvas = document.getElementById(id);
+                if (!canvas || !registros.length) return;
+                new Chart(canvas, {
+                    type: 'bar',
+                    data: {
+                        labels: registros.map(rotulo),
+                        datasets: [{ label: nomeSerie, data: registros.map(r => r.quantidade),
+                            backgroundColor: cor, borderRadius: 5 }]
+                    },
+                    options: {
+                        indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+                        scales: { x: { beginAtZero: true, ticks: { precision: 0 } },
+                            y: { ticks: { callback: function(valor) {
+                                const texto = this.getLabelForValue(valor);
+                                return texto.length > 29 ? texto.slice(0, 28) + '…' : texto;
+                            } } } },
+                        plugins: { legend: { display: false } }
+                    }
+                });
+            }
+            criarRanking('graficoRacas', racas.slice(0, 8), r => r.categoria, '#3b7ea8', 'Animais');
+            criarRanking('graficoMarcas', marcas.slice(0, 8), r => r.categoria, '#4b9b93', 'Produtos');
+            criarRanking('graficoProdutos', produtos, r => `${r.descricao} (${r.marca}) #${r.id}`, '#3b7ea8', 'Unidades');
+            criarRanking('graficoVeterinarios', veterinarios, r => `${r.nome} #${r.id}`, '#4b9b93', 'Consultas');
+            criarRanking('graficoClientes', clientes, r => `${r.nome} #${r.id}`, '#785e9b', 'Pedidos');
+        })();
+    </script>
+</body>
+</html>

@@ -1,54 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Cadastro de animais | PetWeb</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/petweb-pages.css">
 </head>
-<body class="bodyFormCad">
-    <h1 class="textPrincipal">Cadastro de Animais</h1>
-    <form class="formCad" th:action="@{/animais/salvar}" method="post" th:object="${animal}" enctype="multipart/form-data">
+<body class="pw-page pw-form-page">
+<header class="pw-header"><div class="pw-header-inner">
+        <a class="pw-brand" href="/home"><span class="brand-dot" aria-hidden="true"></span>PetWeb</a>
+        <span class="pw-header-label">Clínica veterinária</span>
+        <a class="pw-nav-back" href="/home">← Voltar</a>
+    </div></header>
+<section class="pw-banner pw-photo-flowers">
+      <div class="pw-banner-inner"><span class="pw-kicker">Animais</span><h1>Cadastro de animais</h1><p>Preencha os dados do pet e vincule-o ao seu tutor.</p></div>
+    </section><main class="pw-main">
+    
+    <form class="formCad" th:action="@{/animais/salvar}" method="post" th:object="${animal}" enctype="multipart/form-data"><div class="pw-form-grid">
 
-        <h2 class="tituloForm">Formulário de Animal</h2>
+        <h2 class="tituloForm">Dados do cadastro</h2>
 
         <input type="hidden" th:field="*{idAnimal}">
 
-        <label class="labelCad" for="nomeAnimal">Nome:</label>
-        <input class="inputCad" type="text" id="nomeAnimal" th:field="*{nomeAnimal}"><br><br>
+        <div class="pw-field"><label class="labelCad" for="nomeAnimal">Nome:</label>
+        <input class="inputCad" type="text" id="nomeAnimal" th:field="*{nomeAnimal}"></div>
 
-        <label class="labelCad" for="racaAnimal">Raça:</label>
-        <input class="inputCad" type="text" id="racaAnimal" th:field="*{racaAnimal}"><br><br>
+        <div class="pw-field"><label class="labelCad" for="racaAnimal">Raça:</label>
+        <input class="inputCad" type="text" id="racaAnimal" th:field="*{racaAnimal}"></div>
 
-        <label class="labelCad" for="idCliente">Tutor</label>
+        <div class="pw-field"><label class="labelCad" for="cliente">Tutor</label>
         <select class="selectCad" th:field="*{cliente}">
-            <option class="optionCad" value="" disable selected>Selecione o tutor</option>
+            <option class="optionCad" value="" disabled selected>Selecione o tutor</option>
             <option th:each="cliente : ${clientes}"
                     th:text="${cliente.nomeCliente}"
                     th:value="${cliente.idCliente}">
             </option>
-        </select><br><br>
+        </select></div>
 
 
-        <label class="labelCad" for="porteAnimal">Porte:</label>
-        <input class="inputCad" type="text" id="porteAnimal" th:field="*{porteAnimal}"><br><br>
+        <div class="pw-field"><label class="labelCad" for="porteAnimal">Porte:</label>
+        <input class="inputCad" type="text" id="porteAnimal" th:field="*{porteAnimal}"></div>
 
-        <label class="labelCad" for="pesoAnimal">Peso:</label>
-        <input class="inputCad" type="text" id="pesoAnimal" th:field="*{pesoAnimal}"><br><br>
+        <div class="pw-field"><label class="labelCad" for="pesoAnimal">Peso:</label>
+        <input class="inputCad" type="text" id="pesoAnimal" th:field="*{pesoAnimal}"></div>
 
-        <label class="labelCad" for="fotoAnimal">Foto:</label>
-        <input class="inputCad" type="file" id="fotoAnimal" name="foto" accept="img/*">
-        Tamanho máximo: 2Mb
-        <br><br>
+        <div class="pw-field"><label class="labelCad" for="fotoAnimal">Foto:</label>
+        <input class="inputCad" type="file" id="fotoAnimal" name="foto" accept="image/*"><small class="pw-field-help">Tamanho máximo: 2 MB</small></div>
+        
 
     
 
         <button class="btnSalvar" type="submit">Salvar</button>
 
-    </form>
-    <br><br>
+    </div></form>
+    
 
-    <button class="btnVoltar" ><a class="linkVoltar" href="/home">Voltar</a></button>
+    <a href="/home" class="pw-back-link">Voltar</a>
+</main>
+<footer class="pw-footer">PetWeb · Cuidado e carinho para o seu pet</footer>
 </body>
 </html>

@@ -1,43 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Cadastro de usuários | PetWeb</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/petweb-pages.css">
 </head>
-<body id="bodyFormUser">
-      <h1 class="textPrincipal">Cadastro de Usuários</h1>
-      <form class="formLogin" th:action="@{/usuarios/salvar}" method="post" th:object="${usuarios}">
+<body class="pw-page pw-auth pw-photo-cat pw-register">
+<header class="pw-header"><div class="pw-header-inner">
+        <a class="pw-brand" href="/petweb"><span class="brand-dot" aria-hidden="true"></span>PetWeb</a>
+        <span class="pw-header-label">Clínica veterinária</span>
+        <a class="pw-nav-back" href="/petweb">← Início</a>
+    </div></header>
+<main class="pw-auth-layout"><section class="pw-auth-intro"><span class="pw-kicker">Crie sua conta</span><h1>Cadastro de usuários</h1><p>Preencha seus dados para começar a utilizar o PetWeb.</p></section><section class="pw-auth-card" aria-label="Cadastro de usuários"><h2>Crie seu cadastro</h2>
+      
+      <form class="formLogin pw-auth-form" th:action="@{/usuarios/salvar}" method="post" th:object="${usuarios}">
           <input type="hidden" th:field="*{idUsuario}">
   
-          <label class="labelLogin" for="nomeUsuario">Nome</label>
-          <input class="inputLogin" type="text" th:field="*{nomeUsuario}">
-          <br />
+          <div class="pw-field"><label class="labelLogin" for="nomeUsuario">Nome</label>
+          <input class="inputLogin" type="text" th:field="*{nomeUsuario}"></div>
+          
   
-          <label class="labelLogin" for="emailUsuario">Email</label>
-          <input class="inputLogin" type="text" th:field="*{emailUsuario}">
-          <br />
+          <div class="pw-field"><label class="labelLogin" for="emailUsuario">Email</label>
+          <input class="inputLogin" type="text" th:field="*{emailUsuario}"></div>
+          
   
-          <label class="labelLogin" for="cpfUsuario">Cpf</label>
-          <input class="inputLogin" type="text" th:field="*{cpfUsuario}">
-          <br />
+          <div class="pw-field"><label class="labelLogin" for="cpfUsuario">Cpf</label>
+          <input class="inputLogin" type="text" th:field="*{cpfUsuario}"></div>
+          
   
-          <label class="labelLogin" for="telefoneUsuario">Telefone</label>
-          <input class="inputLogin" type="text" th:field="*{telefoneUsuario}">
-          <br />
+          <div class="pw-field"><label class="labelLogin" for="telefoneUsuario">Telefone</label>
+          <input class="inputLogin" type="text" th:field="*{telefoneUsuario}"></div>
+          
   
-          <label class="labelLogin" for="loginUsuario">Login</label>
-          <input class="inputLogin" type="text" th:field="*{loginUsuario}">
-          <br />
+          <div class="pw-field"><label class="labelLogin" for="loginUsuario">Login</label>
+          <input class="inputLogin" type="text" th:field="*{loginUsuario}"></div>
+          
   
-          <label class="labelLogin" for="senhaUsuario">Senha</label>
-          <input class="inputLogin" type="password" th:field="*{senhaUsuario}">
-          <br />
+          <div class="pw-field"><label class="labelLogin" for="senhaUsuario">Senha</label>
+          <input class="inputLogin" type="password" th:field="*{senhaUsuario}"></div>
+          
   
           <input class="btnSalvar"  type="submit" value="salvar">
       </form>
-      <button class="btnVoltar" ><a class="linkVoltar" href="/petweb">Voltar</a></button>
+<p class="pw-auth-switch">Já tem conta? <a href="/login">Entrar</a></p>
+      <a href="/petweb" class="pw-back-link">Voltar</a>
+</section></main>
+<footer class="pw-footer">PetWeb · Cuidado e carinho para o seu pet</footer>
 </body>
 </html>

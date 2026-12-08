@@ -1,31 +1,43 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro de Produtos</title>
+    <title>Cadastro de produtos | PetWeb</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/petweb-pages.css">
 </head>
-<body class="bodyFormCad">
-    <h1 class="textPrincipal" >Formulario de Produtos</h1>
-    <form class="formCad" th:action="@{/produtos/salvar}" method="post" th:object="${produto}">
+<body class="pw-page pw-form-page">
+<header class="pw-header"><div class="pw-header-inner">
+        <a class="pw-brand" href="/produtos/listar"><span class="brand-dot" aria-hidden="true"></span>PetWeb</a>
+        <span class="pw-header-label">Clínica veterinária</span>
+        <a class="pw-nav-back" href="/produtos/listar">← Voltar</a>
+    </div></header>
+<section class="pw-banner pw-photo-cat">
+      <div class="pw-banner-inner"><span class="pw-kicker">Produtos</span><h1>Cadastro de produtos</h1><p>Preencha as informações do produto para o catálogo.</p></div>
+    </section><main class="pw-main">
+    
+    <form class="formCad" th:action="@{/produtos/salvar}" method="post" th:object="${produto}"><div class="pw-form-grid"><h2 class="tituloForm">Dados do produto</h2>
 
         <input class="inputCad" type="hidden" name="idProduto" th:field="*{idProduto}" />
 
-        <label class="labelCad" for="descricaoProduto">Descrição</label>
-        <input class="inputCad" type="text" id="descricaoProduto" name="descricaoProduto" th:field="*{descricaoProduto}" />
+        <div class="pw-field"><label class="labelCad" for="descricaoProduto">Descrição</label>
+        <input class="inputCad" type="text" id="descricaoProduto" name="descricaoProduto" th:field="*{descricaoProduto}" /></div>
 
-        <label class="labelCad" for="marcaProduto">Marca</label>
-        <input class="inputCad" type="text" id="marcaProduto" name="marcaProduto" th:field="*{marcaProduto}" />
+        <div class="pw-field"><label class="labelCad" for="marcaProduto">Marca</label>
+        <input class="inputCad" type="text" id="marcaProduto" name="marcaProduto" th:field="*{marcaProduto}" /></div>
 
-        <label class="labelCad" for="unidadeProduto">Unidade</label>
-        <input class="inputCad" type="text" id="unidadeProduto" name="unidadeProduto" th:field="*{unidadeProduto}" />
+        <div class="pw-field"><label class="labelCad" for="unidadeProduto">Unidade</label>
+        <input class="inputCad" type="text" id="unidadeProduto" name="unidadeProduto" th:field="*{unidadeProduto}" /></div>
 
-        <label class="labelCad" for="valorProduto">Valor</label>
-        <input class="inputCad" type="text" id="valorProduto" name="valorProduto" th:field="*{valorProduto}" />
+        <div class="pw-field"><label class="labelCad" for="valorProduto">Valor</label>
+        <input class="inputCad" type="text" id="valorProduto" name="valorProduto" th:field="*{valorProduto}" /></div>
     
-        <input class="inputCad" type="submit" value="salvar"/>
+        <input class="inputCad" type="submit" value="Salvar"/>
 
-        <a th:href="@{/produtos/listar}">Voltar</a>
-    </form>
+        <a class="pw-back-link" th:href="@{/produtos/listar}">Voltar</a>
+    </div></form>
+</main>
+<footer class="pw-footer">PetWeb · Cuidado e carinho para o seu pet</footer>
 </body>
 </html>

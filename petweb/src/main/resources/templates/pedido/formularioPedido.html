@@ -3,14 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastrar Pedidos</title>
+    <title>Novo pedido | PetWeb</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/petweb-pages.css">
 </head>
 
-<body class="bodyFormCad">
+<body class="pw-page pw-order-page">
+<header class="pw-header"><div class="pw-header-inner">
+        <a class="pw-brand" href="/home"><span class="brand-dot" aria-hidden="true"></span>PetWeb</a>
+        <span class="pw-header-label">Clínica veterinária</span>
+        <a class="pw-nav-back" href="/home">← Voltar</a>
+    </div></header>
+<section class="pw-banner pw-photo-color">
+      <div class="pw-banner-inner"><span class="pw-kicker">Pedidos</span><h1>Novo pedido</h1><p>Identifique o cliente, adicione produtos e confira o total.</p></div>
+    </section><main class="pw-main">
 
-    <h1 class="textPrincipal">Formulário de Pedidos</h1>
+    
 
-    <h2 class="tituloForm">Clientes</h2>
+    
 
     <datalist class="selectCad" id="listarCliente">
         <option class="optionCad"
@@ -19,7 +29,7 @@
         </option>
     </datalist>
 
-    <h2 class="tituloForm">Produtos</h2>
+    
 
     <datalist class="selectCad" id="listarProduto">
         <option class="optionCad"
@@ -29,39 +39,39 @@
         </option>
     </datalist>
 
-    <p>I. Identificação do cliente</p>
+    <section class="pw-order-card"><h2>1. Identificação do cliente</h2>
 
-    <label for="cliente">Cliente</label>
+    <div class="pw-field"><label for="cliente">Cliente</label>
     <input
         list="listarCliente"
         id="cliente"
         type="text"
-        placeholder="Digite o nome ou código do cliente">
+        placeholder="Digite o nome ou código do cliente"></div>
 
-    <p>II. Adicionar produto ao Pedido</p>
+    </section><section class="pw-order-card"><h2>2. Adicionar produtos</h2><div class="pw-order-fields">
 
-    <label for="produto">Produto</label>
+    <div class="pw-field"><label for="produto">Produto</label>
     <input
         list="listarProduto"
         id="produto"
         type="text"
-        placeholder="Digite o produto">
+        placeholder="Digite o produto"></div>
 
-    <label for="quantidade">Quantidade</label>
+    <div class="pw-field"><label for="quantidade">Quantidade</label>
     <input
         type="number"
         id="quantidade"
         placeholder="0"
         min="1"
-        value="1">
+        value="1"></div>
 
     <button type="button" onclick="adicionarItem()">
         Adicionar
-    </button>
+    </button></div></section><section class="pw-order-card"><h2>3. Itens do pedido</h2>
 
-    <br><br>
+    
 
-    <table>
+    <div class="pw-table-scroll" tabindex="0" role="region" aria-label="Tabela de registros"><table>
         <thead>
             <tr>
                 <th>Produto</th>
@@ -81,24 +91,24 @@
             </tr>
 
         </tbody>
-    </table>
+    </table></div>
 
-    <br>
+    
 
-    <span>Total do pedido</span>
+    <div class="pw-order-total"><span>Total do pedido</span>
 
     <span>
         R$ <span id="totalPedido">0,00</span>
     </span>
 
-    <br><br>
+    
 
-    <button type="button" onclick="salvarPedido()">
+    </div><button type="button" onclick="salvarPedido()">
         Confirmar e Salvar Pedido
     </button>
 
 
-    <!-- JAVASCRIPT -->
+    </section><a class="pw-back-link" href="/home">Voltar</a><!-- JAVASCRIPT -->
     <script>
 
         function adicionarItem() {
@@ -337,5 +347,7 @@
 
     </script>
 
+</main>
+<footer class="pw-footer">PetWeb · Cuidado e carinho para o seu pet</footer>
 </body>
 </html>

@@ -1,32 +1,40 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Acesso ao sistema | PetWeb</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/petweb-pages.css">
 </head>
-<body id="bodyLogin">
-    <h1 class="textPrincipal">Acesso ao sistema</h1>
-    <form class="formLogin" method="post" th:action="@{/login}">
-            <label class="labelLogin" for="username">Usuário</label>
-            <input class="inputLogin" type="text" id="username" name="username" />
-            <br />
-            <label class="labelLogin" for="password">Senha</label>
-            <input class="inputLogin" type="password" id="password" name="password" />
-            <br />
+<body class="pw-page pw-auth pw-photo-zoom">
+<header class="pw-header"><div class="pw-header-inner">
+        <a class="pw-brand" href="/petweb"><span class="brand-dot" aria-hidden="true"></span>PetWeb</a>
+        <span class="pw-header-label">Clínica veterinária</span>
+        <a class="pw-nav-back" href="/petweb">← Início</a>
+    </div></header>
+<main class="pw-auth-layout"><section class="pw-auth-intro"><span class="pw-kicker">Bem-vindo ao PetWeb</span><h1>Acesso ao sistema</h1><p>Entre na sua conta para acessar os recursos do sistema.</p></section><section class="pw-auth-card" aria-label="Acesso ao sistema"><h2>Entrar</h2>
+    
+    <form class="formLogin pw-auth-form" method="post" th:action="@{/login}">
+            <div class="pw-field"><label class="labelLogin" for="username">Usuário</label>
+            <input class="inputLogin" type="text" id="username" name="username" autocomplete="username" /></div>
+            
+            <div class="pw-field"><label class="labelLogin" for="password">Senha</label>
+            <input class="inputLogin" type="password" id="password" name="password" autocomplete="current-password" /></div>
+            
 
-            <p class="msgLogin">
-                <a  style="color: #007bff; text-decoration: none;">Esqueceu sua senha?</a>
-            </p>
+            
            
             <button class="btnEntrar" type="submit">Entrar</button>
         </form>
+<p class="pw-auth-switch">Ainda não tem conta? <a href="/usuarios/criar">Cadastre-se</a></p>
         <p class="msgLogin" th:if="${param.error}">Login inválido</p>
         <p class="msgLogin" th:if="${param.logout}">Logout efetuado</p>
-        <br>
-        <button class="btnVoltar"><a class="linkVoltar" href="/petweb">Voltar</a></button>
         
+        <a href="/petweb" class="pw-back-link">Voltar</a>
+        
+</section></main>
+<footer class="pw-footer">PetWeb · Cuidado e carinho para o seu pet</footer>
 </body>
 </html>
